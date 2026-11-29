@@ -46,6 +46,7 @@ public class RespawnController : MonoBehaviour
         yield return new WaitForSeconds(_waitToRespawn);
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        _player.transform.position = _respawnPoint;
         _player.SetActive(true);
 
         PlayerHealthManager.instance.FillHealth();
