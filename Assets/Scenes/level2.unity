@@ -11962,6 +11962,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 287685370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &820317862
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 820317863}
+  m_Layer: 0
+  m_Name: Exit point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &820317863
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820317862}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.1, y: 0.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1538750029}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &850615042
 GameObject:
   m_ObjectHideFlags: 0
@@ -12201,7 +12232,7 @@ GameObject:
   - component: {fileID: 1324059788}
   - component: {fileID: 1324059790}
   m_Layer: 0
-  m_Name: Gate
+  m_Name: Gate l1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12282,6 +12313,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _distanceToOpen: 2
   levelToLoad: 
+  _exitPoint: {fileID: 0}
+  _moveSpeed: 0
 --- !u!1 &1348523345
 GameObject:
   m_ObjectHideFlags: 0
@@ -12961,7 +12994,7 @@ GameObject:
   - component: {fileID: 1538750028}
   - component: {fileID: 1538750027}
   m_Layer: 0
-  m_Name: Gate (1)
+  m_Name: Gate l2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12981,6 +13014,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _distanceToOpen: 2
   levelToLoad: level1
+  _exitPoint: {fileID: 820317863}
+  _moveSpeed: 10
 --- !u!61 &1538750028
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13010,7 +13045,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -0.90196085, y: 0.004956007}
@@ -13035,11 +13070,12 @@ Transform:
   m_GameObject: {fileID: 1538750026}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 94.93, y: 1.55, z: 0}
+  m_LocalPosition: {x: 82.5, y: 1.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 166171878}
+  - {fileID: 820317863}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1557499874

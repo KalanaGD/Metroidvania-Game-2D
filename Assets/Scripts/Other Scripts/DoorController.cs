@@ -9,6 +9,11 @@ public class DoorController : MonoBehaviour
     private PlayerController _player;
     public string levelToLoad;
 
+    private bool _playerExitting;
+    public Transform _exitPoint;
+    public float _moveSpeed;
+
+
     void Start()
     {
         _player = PlayerHealthManager.instance.GetComponent<PlayerController>();
@@ -21,19 +26,34 @@ public class DoorController : MonoBehaviour
         {
             Debug.Log("near door");
         }
+
+        if (_playerExitting)
+        {
+            _player.transform.position = Vector3.MoveTowards(_player.transform.position, _exitPoint.position, _moveSpeed * Time.deltaTime);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.tag == "Player")
+        if(other.attachedRigidbody.CompareTag("Player"))
         {
-            StartCoroutine(UseDoor());
+
+            if (!_playerExitting)
+            {
+
+                //can move = false
+                StartCoroutine(UseDoor());
+
+            }
         }
     }
 
     IEnumerator UseDoor()
     {
+        _playerExitting = true;
         yield return new WaitForSeconds(1.5f);
+
+        RespawnController.instance.SetSpawn(_exitPoint.position);
 
         SceneManager.LoadScene(levelToLoad);
     }
