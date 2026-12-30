@@ -41,7 +41,7 @@ public class DoorController : MonoBehaviour
             if (!_playerExitting)
             {
 
-                //can move = false
+                _player._canMove = false;
                 StartCoroutine(UseDoor());
 
             }
@@ -51,11 +51,19 @@ public class DoorController : MonoBehaviour
     IEnumerator UseDoor()
     {
         _playerExitting = true;
+        _player._anim.enabled = false;
+        
+
         yield return new WaitForSeconds(1.5f);
 
         RespawnController.instance.SetSpawn(_exitPoint.position);
+        _player._canMove = true;
+        _player._anim.enabled = true;
+
 
         SceneManager.LoadScene(levelToLoad);
+
+
     }
 
 }

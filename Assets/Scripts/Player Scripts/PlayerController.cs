@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     }
     PlayerState _currentState = PlayerState.Idle;
 
-    private Animator _anim;
+    public Animator _anim;
     private Rigidbody2D _rb;
     [SerializeField] private float _moveSpeed = 10f, _jumpForce = 10f;
     private float _maxJump = 2f;
@@ -41,9 +41,7 @@ public class PlayerController : MonoBehaviour
     public Transform _bombPoint;
     public GameObject _bomb;
 
-
-
-
+    public bool _canMove;
 
     void Start()
     {
@@ -51,96 +49,106 @@ public class PlayerController : MonoBehaviour
         _anim = GetComponentInChildren<Animator>();
         _rb.freezeRotation = true;
 
+        _canMove = true; 
+
     }// Start()
 
     void Update()
     {
-        //left right move input 
-        _horizontalInput = Input.GetAxisRaw("Horizontal");
 
-
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (_canMove)
         {
-            PlayerJump();
-        }
 
 
-        // Dashing
-        if (Input.GetKeyDown(KeyCode.E) && _canDash && !_isDashing && _standing.activeSelf)
-        {
-            StartCoroutine(DashRouting());
-        }
+            //left right move input 
+            _horizontalInput = Input.GetAxisRaw("Horizontal");
 
-        //ground check
-        RaycastHit2D _hitGround = Physics2D.Raycast(_groundCheckPoint.position, Vector2.down, _groundCheckRayDistance, _groundLayer);
-        Debug.DrawRay(_groundCheckPoint.position, Vector2.down * _groundCheckRayDistance);
 
-        if (_hitGround.collider != null)
-        {
-            _grounded = true;
-            if (_rb.velocity.y <= 0.01f)
+            if (Input.GetKeyDown(KeyCode.Space))
             {
-                _jumpCount = 0f;
-            }
-
-        }
-        else
-        {
-            _grounded = false;
-        }
-
-        if (Input.GetKeyDown(KeyCode.Mouse0))
-        {
-            if (_standing.activeSelf)
-            {
-                Firing();
-            }
-            else if (_ball.activeSelf)
-            {
-                BombDrop();
+                PlayerJump();
             }
 
 
-            //if () { _ball.activeSelf}
-        }
-
-        //Become a ball
-        if (!_ball.activeSelf)
-        {
-            if (Input.GetAxisRaw("Vertical") < -0.9f) // is near to -1
+            // Dashing
+            if (Input.GetKeyDown(KeyCode.E) && _canDash && !_isDashing && _standing.activeSelf)
             {
-                _ballCounter -= Time.deltaTime;
-                if (_ballCounter <= 0)
+                StartCoroutine(DashRouting());
+            }
+
+            //ground check
+            RaycastHit2D _hitGround = Physics2D.Raycast(_groundCheckPoint.position, Vector2.down, _groundCheckRayDistance, _groundLayer);
+            Debug.DrawRay(_groundCheckPoint.position, Vector2.down * _groundCheckRayDistance);
+
+            if (_hitGround.collider != null)
+            {
+                _grounded = true;
+                if (_rb.velocity.y <= 0.01f)
                 {
-                    _ball.SetActive(true);
-                    _standing.SetActive(false);
-                }
-            }
-            else
-            {
-                _ballCounter = _waitBecomeBall;
-            }
-        }
-        else
-        {
-            if (Input.GetAxisRaw("Vertical") > 0.9f) // is near to +1
-            {
-                _ballCounter -= Time.deltaTime;
-                if (_ballCounter <= 0)
-                {
-                    _ball.SetActive(false);
-                    _standing.SetActive(true);
-
+                    _jumpCount = 0f;
                 }
 
             }
             else
             {
-                _ballCounter = _waitBecomeBall;
+                _grounded = false;
             }
 
-        }
+            if (Input.GetKeyDown(KeyCode.Mouse0))
+            {
+                if (_standing.activeSelf)
+                {
+                    Firing();
+                }
+                else if (_ball.activeSelf)
+                {
+                    BombDrop();
+                }
 
+
+                //if () { _ball.activeSelf}
+            }
+
+            //Become a ball
+            if (!_ball.activeSelf)
+            {
+                if (Input.GetAxisRaw("Vertical") < -0.9f) // is near to -1
+                {
+                    _ballCounter -= Time.deltaTime;
+                    if (_ballCounter <= 0)
+                    {
+                        _ball.SetActive(true);
+                        _standing.SetActive(false);
+                    }
+                }
+                else
+                {
+                    _ballCounter = _waitBecomeBall;
+                }
+            }
+            else
+            {
+                if (Input.GetAxisRaw("Vertical") > 0.9f) // is near to +1
+                {
+                    _ballCounter -= Time.deltaTime;
+                    if (_ballCounter <= 0)
+                    {
+                        _ball.SetActive(false);
+                        _standing.SetActive(true);
+
+                    }
+
+                }
+                else
+                {
+                    _ballCounter = _waitBecomeBall;
+                }
+            }
+        }
+        else
+        {
+            _rb.velocity = Vector3.zero;
+        }
 
         PlayerStateSwitch();
 
@@ -149,7 +157,11 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         if (_isDashing) return;
-        PlayerMovement();
+
+        if (_canMove)
+        {
+            PlayerMovement();
+        }
 
     }// FixedUpdate()
 

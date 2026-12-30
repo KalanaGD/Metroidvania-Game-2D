@@ -480,7 +480,7 @@ Transform:
   m_GameObject: {fileID: 415668058}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.2, y: 0, z: 0}
+  m_LocalPosition: {x: -10, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12432,7 +12432,7 @@ Transform:
   m_GameObject: {fileID: 1324059787}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 76.02, y: 1.55, z: 0}
+  m_LocalPosition: {x: 78.27, y: 1.55, z: 0}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13435,6 +13435,7 @@ MonoBehaviour:
   _ball: {fileID: 850615042}
   _bombPoint: {fileID: 545537640}
   _bomb: {fileID: 2540590902059936990, guid: e66ebee3a3a069f47be0c541a439316a, type: 3}
+  _canMove: 0
 --- !u!50 &1849190335
 Rigidbody2D:
   serializedVersion: 4
