@@ -142,7 +142,6 @@ public class PlayerController : MonoBehaviour
         }
 
 
-
         PlayerStateSwitch();
 
     }// Update()
@@ -159,6 +158,7 @@ public class PlayerController : MonoBehaviour
         _rb.velocity = new Vector2(_horizontalInput * _moveSpeed, _rb.velocity.y);
         _currentScale = transform.localScale;
 
+        // player horizontal flip
         if (_horizontalInput > 0)
         {
             _currentScale.x = Mathf.Abs(_currentScale.x);
@@ -237,7 +237,7 @@ public class PlayerController : MonoBehaviour
         // dash cooldown
         _dashCoolDownTimer = 0f;
         _canDash = true;
-        Debug.Log(_canDash);
+        ///Debug.Log(_canDash);
     }
 
     void PlayerStateSwitch()

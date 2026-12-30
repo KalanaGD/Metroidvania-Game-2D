@@ -5,6 +5,7 @@ public class PlayerHealthManager : MonoBehaviour
 {
     public static PlayerHealthManager instance;
 
+
     [SerializeField] private int _maxHealth = 3;
     [SerializeField] private int _currenthealth;
 
@@ -25,6 +26,7 @@ public class PlayerHealthManager : MonoBehaviour
     private void Start()
     {
         _currenthealth = _maxHealth;
+        UIController.instance.UpdateHealth(_currenthealth,_maxHealth) ;
     }
 
     public void DamagePlayer(int _damageAmount)
@@ -39,13 +41,27 @@ public class PlayerHealthManager : MonoBehaviour
             RespawnController.instance.Respawn();
 
         }
+
+        UIController.instance.UpdateHealth(_currenthealth, _maxHealth);
+
     }
 
     public void  FillHealth()
     {
         _currenthealth = _maxHealth;
+        UIController.instance.UpdateHealth(_currenthealth, _maxHealth);
+    }
 
-        // uicontroller.instance.upadate health (current, max health)
+    public void HealPlayer(int _healAmount)
+    {
+        _currenthealth += _healAmount;
+
+        if(_currenthealth > _maxHealth)
+        {
+            _currenthealth = _maxHealth;
+        }
+
+        UIController.instance.UpdateHealth(_currenthealth, _maxHealth);
     }
 
 

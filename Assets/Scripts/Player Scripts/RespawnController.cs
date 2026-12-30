@@ -40,12 +40,19 @@ public class RespawnController : MonoBehaviour
         StartCoroutine(RespawnCoroutine());
     }
 
+    public void SetSpawn(Vector3 newCheckpoint)
+    {
+        _respawnPoint = newCheckpoint;
+        
+    }
+
+
     IEnumerator RespawnCoroutine()
     {
         _player.SetActive(false);
         yield return new WaitForSeconds(_waitToRespawn);
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+       // SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         _player.transform.position = _respawnPoint;
         _player.SetActive(true);
 
